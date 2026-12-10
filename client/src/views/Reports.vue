@@ -321,14 +321,6 @@ export default {
   padding: 0;
 }
 
-.card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
 .card-header {
   margin-bottom: 1.5rem;
 }
@@ -413,31 +405,15 @@ export default {
   margin-top: 1.5rem;
 }
 
+/* Only the page-specific accent is kept here; background, radius, padding,
+   border and shadow now come from the global .stats-grid/.stat-card rules
+   in App.vue so this page matches every other page's card look. */
 .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
+  margin-top: var(--space-6);
 }
 
 .stat-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #3b82f6;
-}
-
-.stat-label {
-  font-size: 0.875rem;
-  color: #64748b;
-  margin-bottom: 0.5rem;
-}
-
-.stat-value {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #0f172a;
+  border-left: 4px solid var(--blue-600);
 }
 
 .badge {
