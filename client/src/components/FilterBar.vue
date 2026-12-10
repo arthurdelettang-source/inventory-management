@@ -102,49 +102,53 @@ export default {
 
 <style scoped>
 .filters-bar {
-  background: #f8fafc;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.75rem 0;
+  background: var(--slate-50);
+  border-bottom: 1px solid var(--slate-200);
+  padding: var(--space-3) 0;
   position: sticky;
-  top: 70px;
+  /* Sticks right below the slim app header; derived from the same token
+     App.vue uses for the header's height, instead of a hard-coded 70px
+     that matched the old top-nav bar. */
+  top: var(--header-height);
   z-index: 90;
 }
 
 .filters-container {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0 2rem;
+  /* No max-width/padding here anymore: .main-content in App.vue already
+     constrains and pads the content column, so this just fills it. */
+  width: 100%;
+  padding: 0 var(--space-6);
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .filters-grid {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-4);
   flex: 1;
 }
 
 .filter-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .filter-group label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--slate-500);
   white-space: nowrap;
 }
 
 .filter-select {
-  padding: 0.4rem 0.75rem;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 0.813rem;
-  color: #0f172a;
+  border-radius: var(--radius-control);
+  font-size: 0.875rem;
+  color: var(--slate-900);
   background: white;
   cursor: pointer;
   transition: all 0.2s;
